@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Auto Auditer (AppStetic)
 
-## Getting Started
+Automated website audit tool. Enter a URL, generate an audit (PageSpeed + crawler + AI), preview and edit the JSON, and save audits locally as JSON files.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Generate audit**: Enter a website URL and language (BG/EN). The app runs Google PageSpeed Insights, crawls the site with Puppeteer, and uses OpenAI to produce a structured audit report.
+- **Preview + JSON editor**: View the audit report and edit the raw JSON. Optional AI-assisted edits via instructions.
+- **Save locally**: Audits are stored in `data/audits/` as one JSON file per domain (e.g. `appstetic.json`).
+- **Manage**: List, view, edit, delete audits and copy shareable links to the read-only preview.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1. Install dependencies:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. Environment variables (create `.env.local` in the project root):
 
-To learn more about Next.js, take a look at the following resources:
+   - **`OPENAI_API_KEY`** (required for audit generation and AI edit): Your OpenAI API key.
+   - **`PSI_API_KEY`** (optional): Google PageSpeed Insights API key. If omitted, requests use the public quota and may hit limits.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Run the dev server:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+   Open [http://localhost:3000](http://localhost:3000).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Routes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **`/`** – Home: enter URL → run audit → preview + JSON editor + “Save to local”.
+- **`/?edit=<id>`** – Load an existing audit by ID and edit (same UI as after generate).
+- **`/audit/<id>`** – Read-only public preview of a saved audit.
+- **`/manage`** – List saved audits, view / edit / delete, copy link.
+
+## Data
+
+- Audits are stored under **`data/audits/`** (e.g. `data/audits/appstetic.json`). This folder is in `.gitignore`.
+- PageSpeed cache is under **`.cache/pagespeed/`** (also ignored).
+
+Logic and structure are adapted from the sift.bg audit flow; this project uses local JSON files instead of a database.
